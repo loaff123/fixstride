@@ -1,6 +1,6 @@
 # FixStride
 
-[简体中文](#简体中文)
+[Open FixStride](https://loaff123.github.io/fixstride/) · [简体中文](#简体中文)
 
 Every pair of fixes in the example can be joined at 3.2 m/s. One path through all eight needs at least 3.605548 m/s. The two approaches to a bend require different positions inside the same uncertainty circle.
 
