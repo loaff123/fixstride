@@ -1,0 +1,4 @@
+PASS 1366 900 EN ZH, omission, keyboard, independent certificates, CSV, CLI parity, invalid, open, 200 fixes, reload, console
+PASS 390 844 EN ZH, omission, keyboard, independent certificates, CSV, CLI parity, invalid, open, 200 fixes, reload, console
+PASS 320 720 EN ZH, omission, keyboard, independent certificates, CSV, CLI parity, invalid, open, 200 fixes, reload, console
+PASS 768 1024 EN ZH, omission, keyboard, independent certificates, CSV, CLI parity, invalid, open, 200 fixes, reload, console

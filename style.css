@@ -1,0 +1,71 @@
+*{box-sizing:border-box}
+:root{color:#142f42;background:#f1f4f5;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;--sub:#496071;--line:#d4dfe3;--blue:#124e74;--teal:#006657}
+body,p,h1,h2{margin:0}
+.wrap{width:min(1210px,94%);margin:auto}
+.row,nav,.actions,.brand,footer,form,.legend{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.row,footer{justify-content:space-between}
+header{background:#102e44;padding:13px 0;color:white}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:700}
+button,select,input,textarea{font:inherit;color:inherit;border-radius:7px;border:1px solid #adbec8;background:white;padding:9px 13px}
+button,select{font-size:14px;font-weight:630;cursor:pointer;min-height:41px}
+button.primary{background:var(--blue);color:white;border-color:var(--blue)}
+nav button{color:white;border-color:#7895aa;background:transparent}
+button:hover:not(:disabled){background:#d1f6eb;color:#173743}
+button:disabled{color:#62707a;background:#edf1f3;cursor:default}
+:focus-visible{outline:3px solid #c45014;outline-offset:2px}
+.intro{margin:24px 0 20px}
+small{font-weight:750;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal)}
+h1{font-size:clamp(30px,4vw,42px);letter-spacing:-1.8px;line-height:1.2}
+h2{font-size:19px;letter-spacing:-.5px}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(352px,1fr);gap:18px}
+.second{margin-top:18px}
+section,dialog{background:white;padding:21px;min-width:0;border:1px solid var(--line);border-radius:14px;color:inherit}
+.map{display:flex;flex-direction:column}
+#draw{margin:15px 0;min-height:315px;position:relative;flex:1;background:#f3f8f9;border-radius:9px}
+#draw svg{display:block;position:absolute;inset:0;width:100%;height:100%;font:12px system-ui;fill:#40596a}
+#draw [data-i]{cursor:pointer}
+.legend{gap:19px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend span:before{content:"";width:24px;border-top:3px solid var(--teal)}
+.legend span:nth-child(2):before{border-top:2px dashed #566f82}
+.legend span:first-child:before{width:14px;height:14px;border:1px solid #396b99;background:#ddedf7;border-radius:50%}
+p,footer,.legend,#count,#decision span{color:var(--sub);font-size:14px}
+#decision{margin:17px 0;background:#daf4e9;color:#025543;border-radius:10px;padding:13px 16px}
+#decision.fail{background:#fff0e1;color:#933616}
+#decision.open{background:#e9e8ff;color:#353667}
+#decision small,#decision span{color:inherit}
+#decision strong{display:block;font-size:clamp(20px,2vw,27px);letter-spacing:-.8px;overflow-wrap:anywhere}
+input{width:93px;padding:7px 9px}
+form{font-size:14px}
+.bar{height:6px;border-radius:5px;background:#eaf0f3;margin-top:4px;position:relative}
+.bar i{display:block;background:#57738b;height:100%;border-radius:5px}
+.bar b{position:absolute;top:-3px;height:12px;width:2px;background:#923616}
+#meters{font-size:14px}
+#meters>div{margin-top:12px}
+#meters>div:last-child i{background:var(--teal)}
+#why,section p,dialog p{margin:12px 0}
+section p:last-child{margin-bottom:0}
+#strip{flex-wrap:nowrap;overflow:auto;padding:5px 3px;gap:6px;margin:12px 0}
+#strip button{min-width:42px;padding:6px}
+#strip [aria-pressed=true]{background:var(--blue);color:white}
+#strip .gone{text-decoration:line-through}
+#detail{display:flex;gap:10px 24px;flex-wrap:wrap;margin:10px 0}
+#detail span{display:block;font-size:13px;color:var(--sub)}
+#detail b{overflow-wrap:anywhere}
+.compare{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+#effect{margin:2px 0;color:inherit}
+div[role=alert]:not(:empty){color:#8f2f0c;padding:12px;background:#ffecda;border-radius:6px;margin:10px 0}
+footer{margin:18px 0}
+a{color:var(--blue)}
+dialog{width:min(520px,95%);max-height:92dvh}
+dialog::backdrop{background:#102e44aa}
+textarea{width:100%;margin:10px 0;white-space:pre;font:15px/1.5 monospace}
+@media(max-width:910px){
+.grid{grid-template-columns:minmax(0,1fr)}#draw{min-height:320px}
+}
+@media(max-width:580px){
+section,dialog{padding:14px}.intro{margin:16px 0}.actions,nav,form{gap:5px}.brand{font-size:19px;gap:4px}.brand svg{width:30px}
+button,select{font-size:13px;padding:7px 9px}h2{font-size:17px}#draw{min-height:260px}
+.legend{font-size:12px;gap:7px}.legend span:before{width:16px}
+small{font-size:11px;letter-spacing:.5px}.grid{gap:12px}.second{margin-top:12px}
+}
