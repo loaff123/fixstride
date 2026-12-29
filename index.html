@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FixStride · Track speed audit</title>
+<link rel="stylesheet" href="./style.css">
+<link rel="icon" href="data:,">
+<header><div class="wrap row">
+<div class="brand"><svg viewBox="0 0 40 38" width="40" height="38" aria-hidden="true"><path stroke="#9ce4c5" stroke-width="3" fill="none" d="m5 28 13-20 8 18 10-13"/><g fill="#ffca87"><circle cx="5" cy="28" r="4"/><circle cx="18" cy="8" r="5"/><circle cx="26" cy="26" r="4"/><circle cx="36" cy="13" r="3"/></g></svg>FixStride</div>
+<nav><button id="help" data-t="Field guide|使用指南"></button><button id="lang">简体中文</button></nav>
+</div></header>
+<main class="wrap">
+<div class="row intro"><div><small id="tag"></small><h1 data-t="Track speed audit|轨迹速度核验"></h1></div>
+<div class="actions"><button id="reset" data-t="Reset demo|还原样例"></button><button id="edit" data-t="Edit track|编辑轨迹"></button><button id="csv" class="primary" data-t="Candidate CSV ↓|候选路径 CSV ↓"></button></div></div>
+<div id="error" role="alert"></div>
+<div id="workspace" hidden>
+<div class="grid">
+<section class="map">
+<div class="row"><h2 data-t="Local coordinates|局部坐标"></h2><span id="count"></span></div>
+<div id="draw"></div>
+<div class="legend"><span data-t="Location radius|定位半径"></span><span data-t="Measured centres|测得的中心"></span><span data-t="Candidate path|候选路径"></span></div>
+</section>
+<section class="analysis">
+<div class="row"><h2 data-t="Speed limit|限速"></h2><form id="speed"><label><input id="cap" type="text" inputmode="decimal" maxlength="11" aria-label="Speed limit"> m/s</label><button data-t="Test|检验"></button></form></div>
+<div id="capError" role="alert"></div>
+<div id="decision" role="status"><small id="flag"></small><strong id="interval"></strong><span data-t="Minimum required peak speed · m/s|所需最低峰值速度 · 米/秒"></span></div>
+<div id="meters"></div>
+<p id="why"></p>
+</section>
+</div>
+<div class="grid second">
+<section>
+<div class="row"><h2 data-t="Fix inspector|定位点检查"></h2><div class="actions"><button id="prev" aria-label="Previous">←</button><select id="pick" aria-label="Fix"></select><button id="next" aria-label="Next">→</button></div></div>
+<div id="strip" class="actions"></div>
+<div id="detail"></div>
+<div class="row compare"><div><small id="compare"></small><p id="effect"></p></div><button id="omit" class="primary"></button></div>
+<p data-t="Omission is a sensitivity test. Other fixes may also explain the conflict. Selecting a fix restores the full track.|省略单点仅用于敏感性测试。其他定位点也可能解释冲突，选择定位点会恢复完整轨迹。"></p>
+</section>
+<section>
+<h2 data-t="Evidence|核验证据"></h2><p id="proof"></p>
+<div class="actions"><button id="job" data-t="Track JSON ↓|轨迹 JSON ↓"></button><button id="report" data-t="Proof JSON ↓|证明 JSON ↓"></button></div>
+<p data-t="Downloads reflect the displayed scenario. Verify both JSON files offline with certify.py. Files include coordinates.|下载内容对应当前情景。用 certify.py 离线核验两份 JSON。文件含坐标。"></p>
+</section>
+</div>
+</div>
+<footer><span data-t="Local plane · Hard radius bounds · Exact times · No terrain constraints|局部平面 · 硬半径界限 · 时间精确 · 不考虑地形"></span><a href="./LICENSE">MIT</a></footer>
+</main>
+<dialog id="editor" aria-labelledby="editTitle"><h2 id="editTitle" data-t="Edit track|编辑轨迹"></h2>
+<p data-t="Paste 2–200 rows without a header. Enter whole numbers separated by commas or tabs. Time must increase. Use projected metres, never latitude or longitude.|粘贴 2 至 200 行无表头整数，用逗号或制表符分隔。时间须递增，使用投影米制坐标，不可直接输入经纬度。"></p>
+<label for="data" data-t="Seconds, East (m), North (m), Radius (m)|秒，东向（米），北向（米），半径（米）"></label>
+<textarea id="data" maxlength="16000" rows="10" spellcheck="false"></textarea>
+<label><span data-t="Speed limit|限速"></span> <input id="newCap" inputmode="decimal" maxlength="11"> m/s</label>
+<p data-t="0–86400 seconds · axes ±100000 m · radius 0–10000 m · 0–1000000 m/s, up to three decimals|时间 0 至 86400 秒 · 坐标 ±100000 米 · 半径 0 至 10000 米 · 速度 0 至 1000000 米/秒，最多三位小数"></p>
+<div id="bad" role="alert"></div>
+<div class="row"><button id="open" data-t="Open JSON|打开 JSON"></button><input id="file" type="file" accept=".json" hidden aria-label="JSON">
+<div class="actions"><button id="cancel" data-t="Cancel|取消"></button><button id="apply" class="primary" data-t="Apply|应用"></button></div></div></dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<h2 id="guideTitle" data-t="Reading the audit|理解核验结果"></h2>
+<p data-t="Can one position per observation satisfy every step at the chosen speed? A radius is a hard scenario limit. A confidence radius alone cannot guarantee containment.|每个时刻只取一个位置，能否全程满足限速？此处半径是假设的硬边界。统计置信半径无法保证真值一定在内。"></p>
+<p data-t="In the synthetic bend, every pair fits 3.2 m/s separately. The path must still visit the fourth disc on the way from fix 3 to 5. Try omitting fix 4. Then restore it and test 3.7 m/s.|合成弯道样例中，各点对单独都能满足 3.2 米/秒，但第 3 点到第 5 点之间必须经过第 4 个圆。试着省略第 4 点，再恢复它并测试 3.7 米/秒。"></p>
+<p data-t="A path proves the upper bound. Weighted displacements prove the lower bound. If the limit lies inside the interval, the result may stay open. The path shown is one possibility at the upper bound, even when the limit fails.|候选路径证明上界，位移加权证明下界。限速落在区间内时可能无法判定。即使限速不成立，图中仍展示上界速度下的一条候选路径。"></p>
+<p data-t="Click a fix or use the selector. Omit one fix at a time. Calculations run in your tab. Reload resets the example. Local coordinates can still reveal sensitive locations.|点击定位点或使用选择框，每次可省略一个点。计算在浏览器内进行，刷新后恢复样例。局部坐标仍可能暴露敏感地点。"></p>
+<button id="close" class="primary" data-t="Got it|知道了"></button></dialog>
+<script type="module" src="./app.mjs"></script>
+</html>
